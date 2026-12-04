@@ -1,70 +1,51 @@
 # OUSIF — 开放式无人系统接口标准体系
 
-> **O**pen **U**nmanned **S**ystems **I**nterconnection **F**ramework  
-> 无人机 / 无人车 / 无人船 / 机器人 / 自动机场 / 城市基础设施的统一接入底座
+> Open Unmanned Systems Interconnection Framework
+> 面向无人机、无人车、无人船、具身机器人与城市基础设施的开放接口、连接器中台和开源社区。
 
-[![License: Apache-2.0](https://img.shields.io/badge/Code-Apache--2.0-blue.svg)](https://github.com/OUSIF-ose/.github/blob/main/LICENSE) [![License: CC BY 4.0](https://img.shields.io/badge/Docs-CC--BY--4.0-lightgrey.svg)](https://github.com/OUSIF-ose/ousif-docs/blob/main/LICENSE) ![Repos](https://img.shields.io/badge/Repos-15%20%2B%20config-orange)
+[![Code](https://img.shields.io/badge/Code-Apache--2.0-blue.svg)](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/LICENSE) [![Docs](https://img.shields.io/badge/Docs-CC--BY--4.0-lightgrey.svg)](https://github.com/OUSIF-ose/ousif-docs/blob/main/LICENSE)
 
-**国际主站** https://github.com/OUSIF-ose ｜ **国内镜像** https://gitee.com/ousif
+**国际主站**：[GitHub OUSIF-ose](https://github.com/OUSIF-ose) ｜ **国内镜像**：[Gitee OUSIF](https://gitee.com/ousif)
 
-## 我们在做什么
+## 目标与边界
 
-用适配器把厂商私有协议统一翻译为 OUSIF 开放标准：**设备一次接入、全域互联，平台一次开发、多品牌即插即用**。对接成本从 M 种设备 × N 个平台 = M×N 套，降为 M+N 套标准接入。
+OUSIF 通过版本化消息契约、功能簇和厂商适配器，把 M 类设备接入 N 个平台的重复定制，转化为可复用的 M＋N 标准接入。体系坚持三条边界：不替代设备操作系统，不替代业务平台，不替代法定监管程序。
 
-架构为「一体两翼三底座四体系」：连接器中台为一体，接口标准体系与开源生态为两翼，通用指令池 / 功能池 / 协同中心为三底座，标准族 / 开源实现 / 示范场景 / 认证体系为四体系。
+总体架构为“一体两翼三底座四体系”：一体是接口标准体系；两翼是标准族与开源实现；三底座是通用指令池、功能池和协同中心；四体系是指令池、协同中心、风险减量和开源社区生态。
 
-## 运行态参考实现（v0.6.0）
+## 当前可验证基础
 
-站点 https://152.136.39.242/ousif/ 提供可操作的联调环境：
+- 16 个公开仓库：15 个主题仓库与 1 个社区配置仓库。
+- `ousif-connector-core/phase1` 提供零第三方依赖的 Python 模拟参考实现，可运行一致性自检和四个模拟场景。
+- [运行控制台 v0.6.0](https://152.136.39.242/ousif/) 提供 Node.js 24＋React＋SQLite WAL 的单节点联调环境，公开区分真实设备、模拟设备、已实现能力与待验证能力。
+- [企业交流演示](http://43.136.64.97/) 用于场景说明、企业调研和对接对表。
 
-- 运行环境：Node.js 24 + React + SQLite WAL，单节点联调。
-- 接入通道：HTTPS JSON、WebSocket JSON、MQTT 5.0 桥、Modbus TCP 只读桥。
-- 消息契约：`message_id` 唯一、`boot_id` + 递增 `sequence`、UTC ISO 8601；指令 `ACCEPTED` → `SUCCEEDED`/`FAILED`，不确定记 `UNKNOWN` 并保留资源占用。
-- 控制约束：控制租约代次、独占预留、任务时间窗、幂等事务、告警与审计。
-- 适配器目录：待补充。
-- 边界：软件联调不等于厂商实机兼容或生产验收；mTLS/PKI、集群高可用、万级压测属于后续建设。
+上述能力不等于厂商实机兼容、正式认证或生产验收。mTLS/PKI、集群高可用、万级压测和真实设备安全验证按各自证据单独发布。
 
-## 仓库地图（15 个主题仓库）
+## 仓库地图
 
 | 分类 | 仓库 |
 |---|---|
 | 核心 | [ousif-connector-core](https://github.com/OUSIF-ose/ousif-connector-core) |
-| 适配器 | [dji](https://github.com/OUSIF-ose/ousif-adapter-dji) · [ugv](https://github.com/OUSIF-ose/ousif-adapter-ugv) · [robot](https://github.com/OUSIF-ose/ousif-adapter-robot) · [usv](https://github.com/OUSIF-ose/ousif-adapter-usv) · [uav](https://github.com/OUSIF-ose/ousif-adapter-uav) |
-| SDK | [python](https://github.com/OUSIF-ose/ousif-sdk-python) · [go](https://github.com/OUSIF-ose/ousif-sdk-go) |
-| 工具 | [ousif-cli](https://github.com/OUSIF-ose/ousif-cli) · [ousif-console](https://github.com/OUSIF-ose/ousif-console) |
-| 标准 | [ousif-protocol-spec](https://github.com/OUSIF-ose/ousif-protocol-spec) · [ousif-manifests](https://github.com/OUSIF-ose/ousif-manifests) |
-| 质量 | [ousif-conformance-suite](https://github.com/OUSIF-ose/ousif-conformance-suite) · [ousif-sim-bridge](https://github.com/OUSIF-ose/ousif-sim-bridge) |
+| 适配器 | [DJI](https://github.com/OUSIF-ose/ousif-adapter-dji) · [UGV](https://github.com/OUSIF-ose/ousif-adapter-ugv) · [Robot](https://github.com/OUSIF-ose/ousif-adapter-robot) · [USV](https://github.com/OUSIF-ose/ousif-adapter-usv) · [UAV](https://github.com/OUSIF-ose/ousif-adapter-uav) |
+| SDK 与工具 | [Python](https://github.com/OUSIF-ose/ousif-sdk-python) · [Go](https://github.com/OUSIF-ose/ousif-sdk-go) · [CLI](https://github.com/OUSIF-ose/ousif-cli) · [Console](https://github.com/OUSIF-ose/ousif-console) |
+| 契约、部署与质量 | [Protocol](https://github.com/OUSIF-ose/ousif-protocol-spec) · [Manifests](https://github.com/OUSIF-ose/ousif-manifests) · [Conformance](https://github.com/OUSIF-ose/ousif-conformance-suite) · [Simulation](https://github.com/OUSIF-ose/ousif-sim-bridge) |
 | 文档 | [ousif-docs](https://github.com/OUSIF-ose/ousif-docs) |
-
-Gitee 镜像同名同路径：https://gitee.com/ousif 。两侧通过 `.github/workflows/mirror-to-gitee.yml` 对齐。
-
-## 协议与标准口径（V1.0 草案）
-
-- **物模型三要素**：属性 / 事件 / 服务，能力可自动发现。
-- **能力分级 L1–L5**：V1.0 实现到 L4，L5 保留等级号；小设备 L1–L2 即可接入。
-- **六级 Topic 七通道**：遥测 / 指令 / 事件 / 请求 / 状态 / 实时遥控各走各道。
-- **18 位设备编码**：2 位类型 + 4 位厂商 + 12 位序列，厂商 SN 作别名映射。
-- 已发布 T/SZUIA 090-2025《全空间无人体系 术语和定义》、T/SSCIA 001-2023《开放式无人系统接口协议指令集（第一阶段）》（覆盖低速无人车）；统一协议 V1.0 在编并内置新老标准桥接。
 
 ## 快速开始
 
 ```bash
 git clone https://github.com/OUSIF-ose/ousif-connector-core.git
 cd ousif-connector-core/phase1
-python conformance.py     # 一致性自检
-python cli.py run         # 示范场景
+python conformance.py
+python cli.py run
 ```
-
-零第三方依赖，Python 3.10+ 即可运行。接入工具包：https://github.com/OUSIF-ose/ousif-cli/releases/download/adapter-kit-v0.6.0/ousif-adapter-kit.zip
 
 ## 参与共建
 
-从 good-first-issue 或适配器模板开始 → 提 PR 通过 CI 与一致性测试 → 签署 CLA/DCO → 按 SIG 参与治理。贡献者路径：使用者 → 贡献者 → Committer → PMC。
+从文档纠错、样例报文、测试用例或模拟适配器开始。协议变更须同步契约、参考实现与一致性测试；真实设备控制须具备明确授权和现场验证。
 
-- 社区简介：https://github.com/OUSIF-ose/ousif-docs/blob/main/COMMUNITY_OVERVIEW.md
-- 站点与仓库对齐清单：https://github.com/OUSIF-ose/ousif-docs/blob/main/SITE_ALIGNMENT.md
-- 共建任务：https://152.136.39.242/ousif/#adapters
-
-## 许可
-
-代码 Apache-2.0；规范文档与标准 CC-BY-4.0（`ousif-protocol-spec` 为双许可口径）。
+- [贡献指南](https://github.com/OUSIF-ose/.github/blob/main/CONTRIBUTING.md)
+- [治理基线](https://github.com/OUSIF-ose/.github/blob/main/GOVERNANCE.md)
+- [安全政策](https://github.com/OUSIF-ose/.github/blob/main/SECURITY.md)
+- [站点与仓库对齐清单](https://github.com/OUSIF-ose/ousif-docs/blob/main/SITE_ALIGNMENT.md)
