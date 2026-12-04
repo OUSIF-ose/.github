@@ -5,7 +5,7 @@
 
 [![License: Apache-2.0](https://img.shields.io/badge/Code-Apache--2.0-blue.svg)](https://github.com/OUSIF-ose/.github/blob/main/LICENSE) [![License: CC BY 4.0](https://img.shields.io/badge/Docs-CC--BY--4.0-lightgrey.svg)](https://github.com/OUSIF-ose/ousif-docs/blob/main/LICENSE) ![Repos](https://img.shields.io/badge/Repos-15%20%2B%20config-orange)
 
-**国际主站** https://github.com/OUSIF-ose ｜ **国内镜像** https://gitee.com/ousif ｜ **运行控制台** https://152.136.39.242/ousif/ ｜ **交流演示** http://43.136.64.97/
+**国际主站** https://github.com/OUSIF-ose ｜ **国内镜像** https://gitee.com/ousif
 
 ## 我们在做什么
 
@@ -21,7 +21,7 @@
 - 接入通道：HTTPS JSON、WebSocket JSON、MQTT 5.0 桥、Modbus TCP 只读桥。
 - 消息契约：`message_id` 唯一、`boot_id` + 递增 `sequence`、UTC ISO 8601；指令 `ACCEPTED` → `SUCCEEDED`/`FAILED`，不确定记 `UNKNOWN` 并保留资源占用。
 - 控制约束：控制租约代次、独占预留、任务时间窗、幂等事务、告警与审计。
-- 适配器目录（[#adapters](https://152.136.39.242/ousif/#adapters)）5 项：3 条可用通道（`ousif-http`、`ousif-ws`、`mqtt5`），2 个待共建方向（DJI Cloud、Unitree）。
+- 适配器目录：待补充。
 - 边界：软件联调不等于厂商实机兼容或生产验收；mTLS/PKI、集群高可用、万级压测属于后续建设。
 
 ## 仓库地图（15 个主题仓库）
