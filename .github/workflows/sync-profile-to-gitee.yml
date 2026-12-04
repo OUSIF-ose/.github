@@ -1,0 +1,68 @@
+name: Sync profile to Gitee
+
+on:
+  push:
+    branches: ['main']
+    paths: ['profile/README.md']
+  workflow_dispatch:
+
+jobs:
+  sync-profile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Upsert profile README in Gitee org .github
+        env:
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GITEE_TOKEN:-}" ]; then
+            echo "GITEE_TOKEN not set, skip"
+            exit 0
+          fi
+
+          API="https://gitee.com/api/v5/repos/ousif/.github/contents/profile/README.md"
+          SHA=$(curl -sS --get \
+            --data-urlencode "access_token=${GITEE_TOKEN}" \
+            --data-urlencode "branch=main" \
+            "${API}" | python3 -c 'import sys, json
+try:
+    d = json.load(sys.stdin)
+except Exception:
+    d = {}
+print(d.get("sha", "") if isinstance(d, dict) else "")')
+
+          python3 - "${SHA}" > /tmp/ousif-profile-payload.json <<'PY'
+          import base64, json, os, sys
+
+          with open('profile/README.md', 'rb') as f:
+              content = base64.b64encode(f.read()).decode('ascii')
+
+          body = {
+              'access_token': os.environ['GITEE_TOKEN'],
+              'content': content,
+              'message': 'docs: sync OUSIF organization profile from GitHub',
+              'branch': 'main',
+          }
+          sha = sys.argv[1].strip() if len(sys.argv) > 1 else ''
+          if sha:
+              body['sha'] = sha
+          print(json.dumps(body))
+          PY
+
+          if [ -n "${SHA}" ]; then
+            METHOD=PUT
+          else
+            METHOD=POST
+          fi
+
+          curl -sS -X "${METHOD}" \
+            -H 'Content-Type: application/json' \
+            --data @/tmp/ousif-profile-payload.json \
+            "${API}" | python3 -c 'import sys, json
+try:
+    d = json.load(sys.stdin)
+except Exception:
+    d = {}
+print("GITEE_PROFILE_SYNC", "OK" if isinstance(d, dict) and "content" in d else d)'
