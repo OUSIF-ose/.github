@@ -3,7 +3,9 @@ name: Sync profile to Gitee
 on:
   push:
     branches: ['main']
-    paths: ['profile/README.md']
+    paths:
+      - 'profile/README.md'
+      - '.github/workflows/sync-profile-to-gitee.yml'
   workflow_dispatch:
 
 jobs:
