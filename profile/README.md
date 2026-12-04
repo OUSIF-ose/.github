@@ -55,7 +55,7 @@ python conformance.py     # 一致性自检
 python cli.py run         # 示范场景
 ```
 
-零第三方依赖，Python 3.10+ 即可运行。接入工具包：https://152.136.39.242/ousif/ousif-adapter-kit.zip
+零第三方依赖，Python 3.10+ 即可运行。接入工具包：https://github.com/OUSIF-ose/ousif-cli/releases/download/adapter-kit-v0.6.0/ousif-adapter-kit.zip
 
 ## 参与共建
 
