@@ -16,3 +16,20 @@
 各主题仓库的 `mirror-to-gitee.yml` 只同步 GitHub `main` 分支和 `v*` 标签，不执行强制推送。Gitee 出现独立提交或历史分叉时，同步应失败并进入人工处理，不得用 GitHub 直接覆盖。
 
 公开文档中的“已实现”“模拟”“规划中”“待联调”“已认证”必须分别使用，不得互相替代。
+
+<!-- OUSIF-ENGLISH-SECTION -->
+## English
+
+> English companion for international contributors. The Chinese text above is the working source of truth; this section is maintained in sync with it.
+
+**Scope:** Organization configuration repository: public profile and community health files for the OUSIF organization.
+
+**Files:** `profile/README.md` (organization home page), `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `GOVERNANCE.md`, `SECURITY.md` and `SUPPORT.md`.
+**Mirror policy:** topic repositories sync GitHub `main` and `v*` tags to Gitee through `mirror-to-gitee.yml` without force push. If Gitee diverges, synchronization should fail and be handled manually rather than overwritten from GitHub.
+**Publication discipline:** implemented, simulated, planned, pending integration and certified are distinct states and must never be used interchangeably.
+
+**Contributing:** Issues and pull requests are welcome. See [CONTRIBUTING.md](https://github.com/OUSIF-ose/.github/blob/main/CONTRIBUTING.md) and [ousif-docs/COMMUNITY.md](https://github.com/OUSIF-ose/ousif-docs/blob/main/COMMUNITY.md). Please label evidence as *implemented*, *simulated*, *pending integration* or *planned*; never present plans or simulations as certified results.
+
+**License:** Apache-2.0.
+
+**Mirrors:** [GitHub OUSIF-ose](https://github.com/OUSIF-ose) (international primary) | [Gitee ousif](https://gitee.com/ousif) (China mirror).
