@@ -4,7 +4,9 @@
 
 ## Decision bodies
 
-The community organizes collaboration around a standards working group and topic SIGs, including protocol, adapters, security, scenarios, simulation and conformance/certification. Specific members, terms and voting rights are governed by the formally published charter. Until that charter is published, no organization or individual is assumed to hold a corresponding role.
+The revised blueprint proposes four governance layers: a council, a technical committee, an operations committee, and a legal and compliance committee. The technical committee operates through a PMC and six SIGs covering protocols, adapters, security, scenarios, simulation and risk reduction. On the standards side, a TSG and four working groups—WG-CORE, WG-SEC, WG-APP and WG-TEST—are proposed. Specific members, terms and voting rights are governed by the formally published charter. Until that charter is published, no organization or individual is assumed to hold a corresponding role.
+
+Ordinary technical proposals may use the blueprint's proposed 72-hour lazy consensus, while major architecture changes require a two-thirds affirmative vote. These rules apply after the charter formally takes effect. Standards CRs and engineering pull requests are linked in both directions, but a community merge does not automatically constitute standards approval, and standards project approval does not prove engineering delivery.
 
 ## Change levels
 
@@ -17,7 +19,7 @@ The community organizes collaboration around a standards working group and topic
 
 Technical decisions should be proposed and archived through GitHub issues and pull requests, with Gitee serving as the China mirror and domestic collaboration entry. If the two platforms diverge, neither side may be forcibly overwritten. Maintainers must confirm the authoritative commits, preserve both histories and record the resolution.
 
-Every release should identify the versions of the specification, reference implementation and conformance tests. A public roadmap is a plan, not a commitment of completed delivery; actual releases are determined by release notes and validation reports.
+Every release should identify the versions of the specification, reference implementation and conformance tests. A public roadmap is a plan, not a commitment of completed delivery; actual releases are determined by release notes and validation reports. Changes to the architecture baseline require an ADR. Published profiles are frozen, and new capabilities are added through extension packs.
 
 ## Separation of commercial activities and the community
 
