@@ -1,45 +1,39 @@
-name: Sync profile to Gitee
+name: Mirror OUSIF community configuration to Gitee
 
 on:
   push:
-    branches: ['main']
-    paths:
-      - 'profile/README.md'
-      - '.github/workflows/sync-profile-to-gitee.yml'
+    branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
-  sync-profile:
+  mirror:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Upsert profile README in Gitee org .github
+        with:
+          fetch-depth: 0
+      - name: Push complete main branch without force
         env:
           GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+          GITEE_USER: calvinusys
         run: |
           set -euo pipefail
           if [ -z "${GITEE_TOKEN:-}" ]; then
-            echo "GITEE_TOKEN not set, skip"
+            echo "GITEE_TOKEN is not configured; mirror skipped."
             exit 0
           fi
-
-          API="https://gitee.com/api/v5/repos/ousif/.github/contents/profile/README.md"
-          SHA=$(curl -sS --get \
-            --data-urlencode "access_token=${GITEE_TOKEN}" \
-            --data-urlencode "branch=main" \
-            "${API}" | python3 -c "import sys,json; d=json.loads(sys.stdin.read() or '{}'); print(d.get('sha','') if isinstance(d,dict) else '')")
-
-          CONTENT=$(base64 -w0 profile/README.md)
-          SHA="${SHA}" python3 -c "import json,os,sys; b={'access_token':os.environ['GITEE_TOKEN'],'content':sys.argv[1],'message':'docs: sync OUSIF organization profile from GitHub','branch':'main'}; s=os.environ.get('SHA',''); b.update({'sha':s} if s else {}); print(json.dumps(b))" "${CONTENT}" > /tmp/ousif-profile-payload.json
-
-          if [ -n "${SHA}" ]; then
-            METHOD=PUT
-          else
-            METHOD=POST
+          URL="https://gitee.com/ousif/.github.git"
+          AUTH=$(printf '%s:%s' "$GITEE_USER" "$GITEE_TOKEN" | base64 -w0)
+          HEAD_SHA=$(git rev-parse HEAD)
+          if ! git -c http.extraHeader="Authorization: Basic ${AUTH}" push "$URL" HEAD:refs/heads/main; then
+            REMOTE=$(git ls-remote "$URL" refs/heads/main | awk '{print $1}')
+            if [ "$REMOTE" = "$HEAD_SHA" ]; then
+              echo "Gitee main already points to $HEAD_SHA; concurrent mirror treated as synchronized."
+            else
+              echo "Gitee main diverged: remote=$REMOTE expected=$HEAD_SHA"
+              exit 1
+            fi
           fi
-
-          curl -sS -X "${METHOD}" \
-            -H 'Content-Type: application/json' \
-            --data @/tmp/ousif-profile-payload.json \
-            "${API}" | python3 -c "import sys,json; d=json.loads(sys.stdin.read() or '{}'); print('GITEE_PROFILE_SYNC', 'OK' if isinstance(d,dict) and 'content' in d else d)"
