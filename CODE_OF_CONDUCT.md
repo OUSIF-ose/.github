@@ -18,3 +18,20 @@
 - 利用社区渠道绕过设备授权、安全控制或法律程序。
 
 维护者可依据影响采取提醒、限制参与、撤销内容或权限等措施。申诉和处理记录应按治理规则留痕，同时保护相关人的隐私和安全。
+
+<!-- OUSIF-ENGLISH-SECTION -->
+## English
+
+> English companion for international contributors. The Chinese text above is the working source of truth; this section is maintained in sync with it.
+
+**Scope:** OUSIF community code of conduct: an open, professional and respectful technical community grounded in facts and reproducible evidence.
+
+**Expected:** focus on the issue, state evidence, assumptions and uncertainty; welcome newcomers with actionable feedback; respect IP, confidentiality and vendor authorization boundaries; label simulated demos, plans, verified device runs and certification accurately; disclose conflicts of interest and safety risks.
+**Not acceptable:** personal attacks, harassment, discrimination, threats, deliberate misinformation, fabricated compatibility or certification evidence, leaking secrets or unauthorized materials, or using community channels to bypass device authorization and safety controls.
+**Enforcement:** maintainers may issue reminders, limit participation, retract content or permissions, with records kept under the governance rules and privacy protected.
+
+**Contributing:** Issues and pull requests are welcome. See [CONTRIBUTING.md](https://github.com/OUSIF-ose/.github/blob/main/CONTRIBUTING.md) and [ousif-docs/COMMUNITY.md](https://github.com/OUSIF-ose/ousif-docs/blob/main/COMMUNITY.md). Please label evidence as *implemented*, *simulated*, *pending integration* or *planned*; never present plans or simulations as certified results.
+
+**License:** Apache-2.0.
+
+**Mirrors:** [GitHub OUSIF-ose](https://github.com/OUSIF-ose) (international primary) | [Gitee ousif](https://gitee.com/ousif) (China mirror).
