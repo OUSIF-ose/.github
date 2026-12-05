@@ -10,6 +10,7 @@
 - `GOVERNANCE.md`：变更、发布、镜像和商业隔离基线。
 - `SECURITY.md`：漏洞私密报告和真实设备安全要求。
 - `SUPPORT.md`：问题、适配器共建与安全支持入口。
+- `CONTRIBUTING.en.md`、`SECURITY.en.md`、`GOVERNANCE.en.md`、`CODE_OF_CONDUCT.en.md`：上述四份文件的完整英文版，与中文源文成对维护。
 
 ## 双平台同步
 
@@ -24,7 +25,7 @@
 
 **Scope:** Organization configuration repository: public profile and community health files for the OUSIF organization.
 
-**Files:** `profile/README.md` (organization home page), `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `GOVERNANCE.md`, `SECURITY.md` and `SUPPORT.md`.
+**Files:** `profile/README.md` (organization home page), `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `GOVERNANCE.md`, `SECURITY.md` and `SUPPORT.md`; full English translations are provided in `CONTRIBUTING.en.md`, `CODE_OF_CONDUCT.en.md`, `GOVERNANCE.en.md` and `SECURITY.en.md`.
 **Mirror policy:** topic repositories sync GitHub `main` and `v*` tags to Gitee through `mirror-to-gitee.yml` without force push. If Gitee diverges, synchronization should fail and be handled manually rather than overwritten from GitHub.
 **Publication discipline:** implemented, simulated, planned, pending integration and certified are distinct states and must never be used interchangeably.
 

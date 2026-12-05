@@ -22,19 +22,6 @@
 赞助、会员、托管、培训和认证不得购买技术结论。商标与兼容性标识的使用规则应独立公示。开源代码的可用性不因商业合作变化而被单方面收回。
 
 <!-- OUSIF-ENGLISH-SECTION -->
-## English
+## Full English version
 
-> English companion for international contributors. The Chinese text above is the working source of truth; this section is maintained in sync with it.
-
-**Scope:** Open governance baseline for OUSIF.
-
-**Decision bodies:** standard working group and topic SIGs (protocol, adapter, security, scenario, simulation, conformance/certification). Members, terms and voting rights follow the formally published charter; until then no organization or individual is assumed to hold a role.
-**Change levels:** editorial changes may be reviewed directly; backward-compatible changes need compatibility notes and CI evidence; breaking changes to message semantics, state machines, security rules, topics or profiles require a change request, migration path and explicit new version; emergency security fixes may be private first and disclosed afterwards.
-**Transparency:** decisions are proposed and archived in GitHub Issues/PRs, with Gitee as the China mirror and collaboration entry. Divergence must never be force-overwritten. Each release should identify specification, reference implementation and conformance test versions.
-**Commercial separation:** sponsorship, membership, hosting, training and certification cannot buy technical conclusions; trademark rules are published separately.
-
-**Contributing:** Issues and pull requests are welcome. See [CONTRIBUTING.md](https://github.com/OUSIF-ose/.github/blob/main/CONTRIBUTING.md) and [ousif-docs/COMMUNITY.md](https://github.com/OUSIF-ose/ousif-docs/blob/main/COMMUNITY.md). Please label evidence as *implemented*, *simulated*, *pending integration* or *planned*; never present plans or simulations as certified results.
-
-**License:** Apache-2.0.
-
-**Mirrors:** [GitHub OUSIF-ose](https://github.com/OUSIF-ose) (international primary) | [Gitee ousif](https://gitee.com/ousif) (China mirror).
+[Read the complete English translation](GOVERNANCE.en.md). The Chinese document is the working source of truth; both language versions must be updated in the same change.

@@ -27,19 +27,6 @@ OUSIF 欢迎设备厂商、平台方、场景方、科研机构和独立开发�
 AI 可以辅助生成映射、代码和测试，但不得绕过人工审查直接控制设备。本地急停、避障、联锁和最小风险处置不得依赖云端持续在线。新增真实设备控制能力必须附接口版本、授权范围、异常路径和实机验证记录。
 
 <!-- OUSIF-ENGLISH-SECTION -->
-## English
+## Full English version
 
-> English companion for international contributors. The Chinese text above is the working source of truth; this section is maintained in sync with it.
-
-**Scope:** How to contribute to OUSIF: device vendors, platform providers, scenario owners, researchers and individual developers are welcome. No hardware is required to start with docs, sample messages or tests.
-
-**Entry points:** protocol semantics in `ousif-protocol-spec`; reproducible connector bugs/features in `ousif-connector-core`; public vendor materials and samples in the matching `ousif-adapter-*`; positive and negative cases in `ousif-conformance-suite`; documentation revisions in `ousif-docs`.
-**Engineering flow:** fork and branch; submit small complete changes with test methods, results and breaking-change notes; use `feat:`/`fix:`/`docs:`/`test:`/`chore:` commit prefixes; pass review and CI. Protocol changes must update schema, reference implementation and tests.
-**Origin and licensing:** DCO (`Signed-off-by: Name <email>`) for lightweight contributions; CLA when a repository explicitly requires it. Code is Apache-2.0 and documentation is CC BY 4.0 unless a repository states otherwise.
-**Safety:** AI may assist with mappings, code and tests but must not bypass human review to control devices. Local emergency stop, obstacle avoidance, interlocks and minimal-risk handling must not depend on cloud connectivity.
-
-**Contributing:** Issues and pull requests are welcome. See [CONTRIBUTING.md](https://github.com/OUSIF-ose/.github/blob/main/CONTRIBUTING.md) and [ousif-docs/COMMUNITY.md](https://github.com/OUSIF-ose/ousif-docs/blob/main/COMMUNITY.md). Please label evidence as *implemented*, *simulated*, *pending integration* or *planned*; never present plans or simulations as certified results.
-
-**License:** Apache-2.0.
-
-**Mirrors:** [GitHub OUSIF-ose](https://github.com/OUSIF-ose) (international primary) | [Gitee ousif](https://gitee.com/ousif) (China mirror).
+[Read the complete English translation](CONTRIBUTING.en.md). The Chinese document is the working source of truth; both language versions must be updated in the same change.
