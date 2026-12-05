@@ -51,3 +51,22 @@ python cli.py run
 - [治理基线](https://github.com/OUSIF-ose/.github/blob/main/GOVERNANCE.md)
 - [安全政策](https://github.com/OUSIF-ose/.github/blob/main/SECURITY.md)
 - [站点与仓库对齐清单](https://github.com/OUSIF-ose/ousif-docs/blob/main/SITE_ALIGNMENT.md)
+
+<!-- OUSIF-ENGLISH-SECTION -->
+## English
+
+> English companion for international contributors. The Chinese text above is the working source of truth; this section is maintained in sync with it.
+
+**Scope:** OUSIF (Open Unmanned Systems Interconnection Framework) organization profile: open interfaces, connector platform and open-source community for UAVs, UGVs, USVs, embodied robots and urban infrastructure.
+
+**Goal and boundaries:** versioned message contracts, capability clusters and vendor adapters turn M-devices × N-platforms customization into reusable M+N onboarding. OUSIF does not replace device operating systems, business platforms or statutory regulatory procedures.
+**Verifiable foundation:** 16 public repositories (15 topic repositories + 1 organization configuration repository); a zero-dependency Python Phase 1 simulator; a running v0.6.0 reference console; and connector draft `0.7.0-draft.2` deployed on cloud and NAS with simulated D1 teleoperation, X2 remote guidance and S4 dual-robot choreography.
+**Quick start:** clone `ousif-connector-core`, then `cd phase1 && python conformance.py && python cli.py run`.
+**Repository map:** core, five adapters (DJI/UGV/Robot/USV/UAV), SDKs and tools (Python/Go/CLI/Console), protocol/manifests/conformance/sim-bridge, and `ousif-docs`.
+**Not claimed:** vendor live-device compatibility, formal certification or production acceptance. mTLS/PKI, HA clustering, 10k load tests and real-device safety validation are reported separately with their own evidence.
+
+**Contributing:** Issues and pull requests are welcome. See [CONTRIBUTING.md](https://github.com/OUSIF-ose/.github/blob/main/CONTRIBUTING.md) and [ousif-docs/COMMUNITY.md](https://github.com/OUSIF-ose/ousif-docs/blob/main/COMMUNITY.md). Please label evidence as *implemented*, *simulated*, *pending integration* or *planned*; never present plans or simulations as certified results.
+
+**License:** Apache-2.0.
+
+**Mirrors:** [GitHub OUSIF-ose](https://github.com/OUSIF-ose) (international primary) | [Gitee ousif](https://gitee.com/ousif) (China mirror).
