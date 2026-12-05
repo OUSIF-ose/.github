@@ -19,8 +19,8 @@ OUSIF 通过版本化消息契约、功能簇和厂商适配器，把 M 类设�
 - `ousif-connector-core/phase1` 提供零第三方依赖的 Python 模拟参考实现，可运行一致性自检和四个模拟场景。
 - [运行控制台 v0.6.0](https://152.136.39.242/ousif/) 提供 Node.js 24＋React＋SQLite WAL 的单节点联调环境，公开区分真实设备、模拟设备、已实现能力与待验证能力。
 - [企业交流演示](http://43.136.64.97/) 用于场景说明、企业调研和对接对表。
-- **连接器中台初稿 v0.7.0-draft.1** 已在[腾讯云](http://43.136.64.97/ousif-lab/)与 [NAS](http://usys.fun:5000/ousif-lab/) 部署，提供场景、设备、适配器、租约、事务、审计、D1 Ultra 机器狗远遥与灵犀 X2 远程导览模拟示范。
-- [发布说明](https://github.com/OUSIF-ose/ousif-docs/blob/main/RELEASE_0.7.0-draft.1.md)与[建设进展报告](https://github.com/OUSIF-ose/ousif-docs/blob/main/progress/2026-12-05.md)记录 58 项跨仓库测试、三地各 41 项浏览器验收、双环境同源镜像和已知限制。
+- **连接器中台初稿 v0.7.0-draft.2** 已在[腾讯云](http://43.136.64.97/ousif-lab/)与 [NAS](http://usys.fun:5000/ousif-lab/) 部署，提供 D1 Ultra 机器狗远遥、灵犀 X2 远程导览和 S4“马戏表演”双机模拟协同示范。
+- [发布说明](https://github.com/OUSIF-ose/ousif-docs/blob/main/RELEASE_0.7.0-draft.2.md)与[场景进展报告](https://github.com/OUSIF-ose/ousif-docs/blob/main/progress/2026-12-05-circus.md)记录 64 项跨仓库测试、三地各 47 项浏览器验收、双环境同源镜像和实机限制。
 
 上述能力不等于厂商实机兼容、正式认证或生产验收。mTLS/PKI、集群高可用、万级压测和真实设备安全验证按各自证据单独发布。
 
