@@ -59,7 +59,7 @@ python cli.py run
 
 **Scope:** OUSIF (Open Unmanned Systems Interconnection Framework) organization profile: open interfaces, connector platform and open-source community for UAVs, UGVs, USVs, embodied robots and urban infrastructure.
 
-**Goal and boundaries:** versioned message contracts, capability clusters and vendor adapters turn M-devices × N-platforms customization into reusable M+N onboarding. OUSIF does not replace device operating systems, business platforms or statutory regulatory procedures.
+**Goal and boundaries:** versioned message contracts, capability clusters and vendor adapters turn repeated customization for M device types across N platforms into reusable M+N integrations. OUSIF does not replace device operating systems, business platforms or statutory regulatory procedures.
 **Verifiable foundation:** 16 public repositories (15 topic repositories + 1 organization configuration repository); a zero-dependency Python Phase 1 simulator; a running v0.6.0 reference console; and connector draft `0.7.0-draft.2` deployed on cloud and NAS with simulated D1 teleoperation, X2 remote guidance and S4 dual-robot choreography.
 **Quick start:** clone `ousif-connector-core`, then `cd phase1 && python conformance.py && python cli.py run`.
 **Repository map:** core, five adapters (DJI/UGV/Robot/USV/UAV), SDKs and tools (Python/Go/CLI/Console), protocol/manifests/conformance/sim-bridge, and `ousif-docs`.
@@ -67,6 +67,6 @@ python cli.py run
 
 **Contributing:** Issues and pull requests are welcome. See [CONTRIBUTING.md](https://github.com/OUSIF-ose/.github/blob/main/CONTRIBUTING.md) and [ousif-docs/COMMUNITY.md](https://github.com/OUSIF-ose/ousif-docs/blob/main/COMMUNITY.md). Please label evidence as *implemented*, *simulated*, *pending integration* or *planned*; never present plans or simulations as certified results.
 
-**License:** Apache-2.0.
+**Licenses:** Apache-2.0 for code and CC BY 4.0 for documentation.
 
 **Mirrors:** [GitHub OUSIF-ose](https://github.com/OUSIF-ose) (international primary) | [Gitee ousif](https://gitee.com/ousif) (China mirror).
