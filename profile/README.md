@@ -26,8 +26,8 @@ OUSIF 通过版本化消息契约、功能簇和厂商适配器，把 M 类设�
 - `ousif-connector-core/phase1` 提供零第三方依赖的 Python 模拟参考实现，可运行一致性自检和四个模拟场景。
 - [运行控制台 v0.6.0](https://152.136.39.242/ousif/) 提供 Node.js 24＋React＋SQLite WAL 的单节点联调环境，公开区分真实设备、模拟设备、已实现能力与待验证能力。
 - [企业交流演示](http://43.136.64.97/) 用于场景说明、企业调研和对接对表。
-- **连接器中台初稿 v0.7.0-draft.2** 已在[腾讯云](http://43.136.64.97/ousif-lab/)与 [NAS](http://usys.fun:5000/ousif-lab/) 部署，提供 D1 Ultra 机器狗远遥、灵犀 X2 远程导览和 S4“马戏表演”双机模拟协同示范。
-- [发布说明](https://github.com/OUSIF-ose/ousif-docs/blob/main/RELEASE_0.7.0-draft.2.md)与[场景进展报告](https://github.com/OUSIF-ose/ousif-docs/blob/main/progress/2026-12-05-circus.md)记录 64 项跨仓库测试、三地各 47 项浏览器验收、双环境同源镜像和实机限制。
+- **连接器中台初稿 v0.7.0-draft.3** 已在[腾讯云](http://43.136.64.97/ousif-lab/)与 [NAS](http://usys.fun:5000/ousif-lab/) 部署，采用正式 OUSIF／USYS Research 标志、品牌色和版权页脚，提供 D1 Ultra 机器狗远遥、灵犀 X2 远程导览和 S4“马戏表演”双机模拟协同示范。
+- [draft.3 发布说明](https://github.com/OUSIF-ose/ousif-docs/blob/main/RELEASE_0.7.0-draft.3.md)与[当日进展](https://github.com/OUSIF-ose/ousif-docs/blob/main/progress/2026-12-06.md)记录 111 项跨仓库测试、本地／云端／NAS 各 51 项浏览器验收、双环境同源镜像和实机限制。
 - [修订版蓝本对齐记录](https://github.com/OUSIF-ose/ousif-docs/blob/main/BLUEPRINT_ALIGNMENT_2026-12-05.md)区分架构基线、当前实现、已确认增强和待验收目标。
 
 上述能力不等于厂商实机兼容、正式认证或生产验收。mTLS/PKI、集群高可用、万级压测、8 款内置适配器和真实设备安全验证按各自证据单独发布。
@@ -71,7 +71,7 @@ python cli.py run
 
 **Architecture and boundaries:** the OUSIF protocol system is the unified rule core; standards families and open-source implementations are its two carriers; the instruction pool, function pool and coordination center form three runtime foundations; and four operational systems cover the instruction pool, collaboration center, risk reduction and the open-source community ecosystem. Capability clusters comprise commands, attributes and events. Capability Level 1–3, data-protection L0–L3 and conformance-certification L1–L4 are declared separately. Versioned contracts and vendor adapters turn repeated customization for M device types across N platforms into reusable M+N integrations. OUSIF does not replace device operating systems, business platforms or statutory regulatory procedures.
 
-**Verifiable foundation:** 16 public repositories (15 topic repositories + 1 organization configuration repository); a zero-dependency Python Phase 1 simulator; a running v0.6.0 reference console; and connector draft `0.7.0-draft.2` deployed on cloud and NAS with simulated D1 teleoperation, X2 remote guidance and S4 dual-robot choreography. See the [revised-blueprint alignment record](https://github.com/OUSIF-ose/ousif-docs/blob/main/BLUEPRINT_ALIGNMENT_2026-12-05.md).
+**Verifiable foundation:** 16 public repositories (15 topic repositories + 1 organization configuration repository); a zero-dependency Python Phase 1 simulator; a running v0.6.0 reference console; and connector draft `0.7.0-draft.3` deployed on cloud and NAS with official OUSIF / USYS Research branding and simulated D1 teleoperation, X2 remote guidance and S4 dual-robot choreography. See the [revised-blueprint alignment record](https://github.com/OUSIF-ose/ousif-docs/blob/main/BLUEPRINT_ALIGNMENT_2026-12-05.md).
 
 **Quick start:** clone `ousif-connector-core`, then `cd phase1 && python conformance.py && python cli.py run`.
 
