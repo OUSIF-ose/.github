@@ -1,10 +1,16 @@
 # OUSIF — 开放式无人系统接口标准体系
 
+![OUSIF 标志](https://raw.githubusercontent.com/OUSIF-ose/ousif-docs/main/assets/brand/ousif-logo.png)
+
 > Open Unmanned Systems Interconnection Framework（面向系统与场景互联）
 > Open Unmanned Systems Interface Framework（面向产品接口标准化）
 > 面向无人机、无人车、无人船、具身机器人与城市基础设施的开放接口、连接器中台和开源社区。
 
 [![Code](https://img.shields.io/badge/Code-Apache--2.0-blue.svg)](https://github.com/OUSIF-ose/ousif-connector-core/blob/main/LICENSE) [![Docs](https://img.shields.io/badge/Docs-CC--BY--4.0-lightgrey.svg)](https://github.com/OUSIF-ose/ousif-docs/blob/main/LICENSE)
+
+**发起方与统筹方：深圳市中安无人系统研究院（USYS Research）。**
+
+Copyright © 2026 深圳市中安无人系统研究院（USYS Research）。保留所有权利。OUSIF 与 USYS Research 的名称、标志及视觉识别资料的相关知识产权归该院或相应权利人所有；代码与文档仍按各仓库许可证授权。详见[品牌、标志与产权说明](https://github.com/OUSIF-ose/ousif-docs/blob/main/BRAND.md)。
 
 **国际主站**：[GitHub OUSIF-ose](https://github.com/OUSIF-ose) ｜ **国内镜像**：[Gitee OUSIF](https://gitee.com/ousif)
 
@@ -60,6 +66,8 @@ python cli.py run
 > English companion for international contributors. The Chinese text above is the working source of truth; this section is maintained in sync with it.
 
 **Names and scope:** OUSIF uses **Open Unmanned Systems Interconnection Framework** for system and scenario interconnection and **Open Unmanned Systems Interface Framework** for product-interface standardization. The community covers open interfaces, connector middleware and open-source collaboration for UAVs, UGVs, USVs, embodied robots and urban infrastructure.
+
+**Initiator and copyright:** OUSIF is initiated and coordinated by Shenzhen CPS Unmanned System Research Institute (USYS Research). Copyright © 2026 USYS Research. All rights reserved. Rights in the OUSIF and USYS Research names, logos and visual-identity materials remain with the Institute or the respective rights holders. Code and documentation remain governed by each repository's license. See the [brand and ownership guide](https://github.com/OUSIF-ose/ousif-docs/blob/main/BRAND.en.md).
 
 **Architecture and boundaries:** the OUSIF protocol system is the unified rule core; standards families and open-source implementations are its two carriers; the instruction pool, function pool and coordination center form three runtime foundations; and four operational systems cover the instruction pool, collaboration center, risk reduction and the open-source community ecosystem. Capability clusters comprise commands, attributes and events. Capability Level 1–3, data-protection L0–L3 and conformance-certification L1–L4 are declared separately. Versioned contracts and vendor adapters turn repeated customization for M device types across N platforms into reusable M+N integrations. OUSIF does not replace device operating systems, business platforms or statutory regulatory procedures.
 
