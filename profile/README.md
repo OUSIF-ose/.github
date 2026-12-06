@@ -22,12 +22,12 @@ OUSIF 通过版本化消息契约、功能簇和厂商适配器，把 M 类设�
 
 ## 当前可验证基础
 
-- 16 个公开仓库：15 个主题仓库与 1 个社区配置仓库。
-- `ousif-connector-core/phase1` 提供零第三方依赖的 Python 模拟参考实现，可运行一致性自检和四个模拟场景。
-- [运行控制台 v0.6.0](https://152.136.39.242/ousif/) 提供 Node.js 24＋React＋SQLite WAL 的单节点联调环境，公开区分真实设备、模拟设备、已实现能力与待验证能力。
-- [企业交流演示](http://43.136.64.97/) 用于场景说明、企业调研和对接对表。
-- **连接器中台初稿 v0.7.0-draft.5** 已在[腾讯云](http://43.136.64.97/ousif-lab/)与 [NAS](http://usys.fun:5000/ousif-lab/) 部署，新增 CR-014 通用设备 Profile、九类设备、自定义类型参数、线上／离线自检和六步可视化接入联调；保留 OUSIF × USYS Research 联合品牌、四色统计、D1／X2 与 S4 模拟示范。
-- [draft.5 发布说明](https://github.com/OUSIF-ose/ousif-docs/blob/main/RELEASE_0.7.0-draft.5.md)与[当日进展](https://github.com/OUSIF-ose/ousif-docs/blob/main/progress/2026-12-06.md)记录 120 项跨仓库测试、本地／云端／NAS 各 67 项浏览器验收、双环境同源镜像和实机限制。
+- 17 个公开仓库：16 个主题仓库与 1 个社区配置仓库。
+- `ousif-connector-core/phase1` 提供零第三方依赖的 Python 历史模拟参考实现，可运行一致性自检和四个模拟场景。
+- [运行控制台 v0.6.0](https://152.136.39.242/ousif/) 保留既有参考入口；[企业交流演示](http://43.136.64.97/) 用于场景说明、企业调研和对接对表。
+- **连接器中台初稿 v0.8.0-draft.0** 新增 CR-015 模拟授权、离线协同、北向任务计划、候选适配器，以及独立风险减量库和模拟保险材料接口；保留 CR-014、联合品牌、D1／X2 和 S4 全部演示。
+- [CR-015 中英文规范候选](https://github.com/OUSIF-ose/ousif-docs/blob/main/AUTHORIZATION_RISK_REDUCTION.md)明确离线时限、撤销缓存、防重放、角色权限、设备与操作员证据；风险评分和保险预核对不构成自动承保或理赔决定。
+- [draft.0 发布说明](https://github.com/OUSIF-ose/ousif-docs/blob/main/RELEASE_0.8.0-draft.0.md)与[当日进展](https://github.com/OUSIF-ose/ousif-docs/blob/main/progress/2026-12-06.md)记录 139 项跨仓库测试和每环境 85 项浏览器验收；实际镜像与远端结果以该发布记录为准。
 - [修订版蓝本对齐记录](https://github.com/OUSIF-ose/ousif-docs/blob/main/BLUEPRINT_ALIGNMENT_2026-12-05.md)区分架构基线、当前实现、已确认增强和待验收目标。
 
 上述能力不等于厂商实机兼容、正式认证或生产验收。mTLS/PKI、集群高可用、万级压测、8 款内置适配器和真实设备安全验证按各自证据单独发布。
@@ -71,7 +71,7 @@ python cli.py run
 
 **Architecture and boundaries:** the OUSIF protocol system is the unified rule core; standards families and open-source implementations are its two carriers; the instruction pool, function pool and coordination center form three runtime foundations; and four operational systems cover the instruction pool, collaboration center, risk reduction and the open-source community ecosystem. Capability clusters comprise commands, attributes and events. Capability Level 1–3, data-protection L0–L3 and conformance-certification L1–L4 are declared separately. Versioned contracts and vendor adapters turn repeated customization for M device types across N platforms into reusable M+N integrations. OUSIF does not replace device operating systems, business platforms or statutory regulatory procedures.
 
-**Verifiable foundation:** 16 public repositories (15 topic repositories + 1 organization configuration repository); a zero-dependency Python Phase 1 simulator; a running v0.6.0 reference console; and connector draft `0.7.0-draft.5` deployed on cloud and NAS with CR-014 common Device Profiles, nine device classes, custom type parameters, online / offline self-checks and six-step visual onboarding. The release preserves OUSIF × USYS Research branding, four metric colors and simulated D1 / X2 / S4 demonstrations. See the [draft.5 release notes](https://github.com/OUSIF-ose/ousif-docs/blob/main/RELEASE_0.7.0-draft.5.en.md), [Device Profile specification](https://github.com/OUSIF-ose/ousif-docs/blob/main/DEVICE_PROFILE_ONBOARDING.en.md) and [revised-blueprint alignment record](https://github.com/OUSIF-ose/ousif-docs/blob/main/BLUEPRINT_ALIGNMENT_2026-12-05.md).
+**Verifiable foundation:** 17 public repositories (16 topic repositories + 1 organization configuration repository); a zero-dependency Python Phase 1 historical simulator; a running v0.6.0 reference console; and connector draft `0.8.0-draft.0` with CR-015 simulated authorization, offline coordination, northbound capability plans, candidate adapters, an independent risk-reduction library and simulated insurance-document workflows. CR-014 onboarding, OUSIF × USYS Research branding, four metric colors and simulated D1 / X2 / S4 demonstrations are preserved. See the [draft.0 release notes](https://github.com/OUSIF-ose/ousif-docs/blob/main/RELEASE_0.8.0-draft.0.en.md), [CR-015 candidate](https://github.com/OUSIF-ose/ousif-docs/blob/main/AUTHORIZATION_RISK_REDUCTION.en.md) and [revised-blueprint alignment record](https://github.com/OUSIF-ose/ousif-docs/blob/main/BLUEPRINT_ALIGNMENT_2026-12-05.md). The evidence baseline contains 139 cross-repository tests and 85 browser checks per environment; actual remote results and image identity are recorded in the release notes.
 
 **Quick start:** clone `ousif-connector-core`, then `cd phase1 && python conformance.py && python cli.py run`.
 
