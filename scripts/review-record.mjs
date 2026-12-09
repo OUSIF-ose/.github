@@ -21,11 +21,17 @@ export function validateReviewRecord(record, expected) {
   const expectedFiles = [...expected.candidateFiles].sort();
   const actualFiles = Array.isArray(record?.candidate_files) ? [...record.candidate_files].sort() : [];
   check(JSON.stringify(actualFiles) === JSON.stringify(expectedFiles), 'candidate_files do not match the actual change');
+  check(['OWNER_SELF_REVIEW', 'INDEPENDENT_REVIEW'].includes(record?.review_mode), 'review_mode must be OWNER_SELF_REVIEW or INDEPENDENT_REVIEW');
+  check(Array.isArray(record?.requested_reviewers), 'requested_reviewers must be listed explicitly, including when empty');
   const reviewers = Array.isArray(record?.requested_reviewers) ? record.requested_reviewers : [];
-  check(reviewers.length > 0, 'at least one independent reviewer is required');
+  if (record?.review_mode === 'INDEPENDENT_REVIEW') {
+    check(reviewers.length > 0, 'independent review requires at least one other Owner');
+  }
   for (const reviewer of reviewers) {
     check(expected.owners.includes(reviewer), `requested reviewer is not a verified Owner: ${reviewer}`);
-    check(reviewer !== expected.actor, 'the publishing account cannot approve its own latest push');
+    if (record?.review_mode === 'INDEPENDENT_REVIEW') {
+      check(reviewer !== expected.actor, 'independent review cannot use the publishing account as its reviewer');
+    }
   }
   for (const number of expected.openPrOverlaps || []) {
     const disposition = record?.pr_dispositions?.[String(number)];

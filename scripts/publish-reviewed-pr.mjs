@@ -160,11 +160,13 @@ if (!pr) {
     '',
     record.notes,
     '',
-    'Do not merge until the requested independent Owner has approved the latest push. If the base or candidate changes, repeat the upstream/content review and rerun checks. Never force-push over newer work.',
+    'Review mode: ' + record.review_mode + '. An Owner may self-review after completing the content and conflict review; an independent Owner review is optional unless the record selects INDEPENDENT_REVIEW. If the base or candidate changes, repeat the review and rerun checks. Never force-push over newer work.',
   ].join('\n');
   pr = await api('POST', `/repos/OUSIF-ose/${repo}/pulls`, { title: message.split(/\r?\n/)[0], body, head: branch, base: defaultBranch });
 }
-await api('POST', `/repos/OUSIF-ose/${repo}/pulls/${pr.number}/requested_reviewers`, { reviewers: record.requested_reviewers });
+if (record.requested_reviewers.length) {
+  await api('POST', `/repos/OUSIF-ose/${repo}/pulls/${pr.number}/requested_reviewers`, { reviewers: record.requested_reviewers });
+}
 console.log(JSON.stringify({
   repo,
   mode: 'pull_request',

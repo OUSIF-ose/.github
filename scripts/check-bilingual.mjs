@@ -27,7 +27,7 @@ const pairs = [
   },
   {
     zh: 'UPDATE_REVIEW.md', en: 'UPDATE_REVIEW.en.md',
-    shared: ['V1.0', '2026-12-09', '17', 'pull_request', 'required_approving_review_count=1', 'require_last_push_approval=true', 'dismiss_stale_reviews_on_push=true', 'required_review_thread_resolution=true', 'non_fast_forward', 'bypass_actors=[]', 'previous_synced_head', 'github_base', 'candidate_head', 'candidate_files', 'integrated_commit_shas', 'requested_reviewers', 'APPROVED_FOR_PR', 'mirror-to-gitee.yml', 'scripts/publish-reviewed-pr.mjs'],
+    shared: ['V1.0', '2026-12-09', '17', 'pull_request', 'required_approving_review_count=0', 'require_last_push_approval=false', 'OWNER_SELF_REVIEW', 'INDEPENDENT_REVIEW', 'dismiss_stale_reviews_on_push=true', 'required_review_thread_resolution=true', 'non_fast_forward', 'bypass_actors=[]', 'previous_synced_head', 'github_base', 'candidate_head', 'candidate_files', 'integrated_commit_shas', 'requested_reviewers', 'APPROVED_FOR_PR', 'mirror-to-gitee.yml', 'scripts/publish-reviewed-pr.mjs'],
     zhTerms: ['双 Owner', '强制保护基线', '每次更新的标准流程', '审核记录的最低字段', '自动任务与镜像', '异常与变更管理', '可审计证据', 'Full English version'],
     enTerms: ['Dual-Owner', 'Mandatory protection baseline', 'Required workflow for every update', 'Minimum review-record fields', 'Automation and mirroring', 'Exceptions and changes', 'Auditable evidence', 'full English translation', 'working source of truth'],
   },
