@@ -21,9 +21,15 @@ const pairs = [
   },
   {
     zh: 'GOVERNANCE.md', en: 'GOVERNANCE.en.md',
-    shared: ['SIG', 'GitHub', 'Gitee'],
-    zhTerms: ['决策主体', '变更分级', '公开与留痕', '商业与社区分离', '正式公示的章程', '强制覆盖', 'Full English version'],
-    enTerms: ['Decision bodies', 'Change levels', 'Transparency and records', 'Separation of commercial activities and the community', 'formally published charter', 'forcibly overwritten', 'topics', 'profiles', 'release', 'full English translation'],
+    shared: ['SIG', 'GitHub', 'Gitee', 'UPDATE_REVIEW', 'require_last_push_approval'],
+    zhTerms: ['决策主体', '变更分级', '公开与留痕', '双 Owner 更新门禁', '商业与社区分离', '正式公示的章程', '强制覆盖', 'Full English version'],
+    enTerms: ['Decision bodies', 'Change levels', 'Transparency and records', 'Dual-Owner update gate', 'Separation of commercial activities and the community', 'formally published charter', 'forcibly overwritten', 'topics', 'profiles', 'release', 'full English translation'],
+  },
+  {
+    zh: 'UPDATE_REVIEW.md', en: 'UPDATE_REVIEW.en.md',
+    shared: ['V1.0', '2026-12-09', '17', 'pull_request', 'required_approving_review_count=0', 'require_last_push_approval=false', 'OWNER_SELF_REVIEW', 'INDEPENDENT_REVIEW', 'dismiss_stale_reviews_on_push=true', 'required_review_thread_resolution=true', 'non_fast_forward', 'bypass_actors=[]', 'previous_synced_head', 'github_base', 'candidate_head', 'candidate_files', 'integrated_commit_shas', 'requested_reviewers', 'APPROVED_FOR_PR', 'mirror-to-gitee.yml', 'scripts/publish-reviewed-pr.mjs'],
+    zhTerms: ['双 Owner', '强制保护基线', '每次更新的标准流程', '审核记录的最低字段', '自动任务与镜像', '异常与变更管理', '可审计证据', 'Full English version'],
+    enTerms: ['Dual-Owner', 'Mandatory protection baseline', 'Required workflow for every update', 'Minimum review-record fields', 'Automation and mirroring', 'Exceptions and changes', 'Auditable evidence', 'full English translation', 'working source of truth'],
   },
   {
     zh: 'CODE_OF_CONDUCT.md', en: 'CODE_OF_CONDUCT.en.md',

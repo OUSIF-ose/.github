@@ -19,6 +19,10 @@ Ordinary technical proposals may use the blueprint's proposed 72-hour lazy conse
 
 Technical decisions should be proposed and archived through GitHub issues and pull requests, with Gitee serving as the China mirror and domestic collaboration entry. If the two platforms diverge, neither side may be forcibly overwritten. Maintainers must confirm the authoritative commits, preserve both histories and record the resolution.
 
+### Dual-Owner update gate
+
+Two Owners currently share responsibility for the organization, and each may self-review and merge their own PR under this procedure. Every human or automated update must first review new work from the other Owner, contributors and automation, including open pull requests, and build a candidate on the latest reviewed GitHub default branch. The review record binds the remote base, candidate commit, actual files, conflict dispositions and `OWNER_SELF_REVIEW` or `INDEPENDENT_REVIEW` mode; review by the other Owner is an optional safeguard. `require_last_push_approval=false` permits the last pusher to self-review, while stale-review dismissal and the force-push prohibition continue to prevent stale content from overwriting newer work. See the complete [Dual-Owner update review and overwrite-prevention procedure](UPDATE_REVIEW.en.md).
+
 Every release should identify the versions of the specification, reference implementation and conformance tests. A public roadmap is a plan, not a commitment of completed delivery; actual releases are determined by release notes and validation reports. Changes to the architecture baseline require an ADR. Published profiles are frozen, and new capabilities are added through extension packs.
 
 ## Separation of commercial activities and the community
