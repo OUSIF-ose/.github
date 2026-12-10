@@ -22,13 +22,13 @@ OUSIF 通过版本化消息契约、功能簇和厂商适配器，把 M 类设�
 
 ## 当前可验证基础
 
-- 17 个公开仓库：16 个主题仓库与 1 个社区配置仓库。
-- `ousif-connector-core/phase1` 提供零第三方依赖的 Python 历史模拟参考实现，可运行一致性自检和四个模拟场景。
-- [运行控制台 v0.6.0](https://152.136.39.242/ousif/) 保留既有参考入口；[企业交流演示](http://43.136.64.97/) 用于场景说明、企业调研和对接对表。
-- **连接器中台初稿 v0.8.0-draft.0** 新增 CR-015 模拟授权、离线协同、北向任务计划、候选适配器，以及独立风险减量库和模拟保险材料接口；保留 CR-014、联合品牌、D1／X2 和 S4 全部演示。
+- 17 个公开仓库：16 个主题仓库与 1 个社区配置仓库。其中 `ousif-adapter-uav`、`ousif-adapter-usv`、`ousif-sdk-go`、`ousif-sdk-python`、`ousif-sim-bridge`、`ousif-cli` 6 个仓库目前没有代码，属于规划中。
+- **连接器中台当前版本 0.9.0-draft.0**：Node.js 单节点工程初稿，只连接模拟设备。在 0.8.0-draft.0 的 CR-015 模拟授权、离线协同和独立风险减量库基础上，新增保险中台工作区与全生命周期数据库；保留 CR-014、联合品牌、D1／X2 和 S4 全部演示。详见 [0.9.0-draft.0 发布说明](https://github.com/OUSIF-ose/ousif-docs/blob/main/RELEASE_0.9.0-draft.0.md)。
 - [CR-015 中英文规范候选](https://github.com/OUSIF-ose/ousif-docs/blob/main/AUTHORIZATION_RISK_REDUCTION.md)明确离线时限、撤销缓存、防重放、角色权限、设备与操作员证据；风险评分和保险预核对不构成自动承保或理赔决定。
-- [draft.0 发布说明](https://github.com/OUSIF-ose/ousif-docs/blob/main/RELEASE_0.8.0-draft.0.md)与[当日进展](https://github.com/OUSIF-ose/ousif-docs/blob/main/progress/2026-12-06.md)记录 139 项跨仓库测试和每环境 85 项浏览器验收；实际镜像与远端结果以该发布记录为准。
+- [0.8.0-draft.0 发布说明](https://github.com/OUSIF-ose/ousif-docs/blob/main/RELEASE_0.8.0-draft.0.md)与[当日进展](https://github.com/OUSIF-ose/ousif-docs/blob/main/progress/2026-12-06.md)记录 139 项跨仓库测试和每环境 85 项浏览器验收；实际镜像与远端结果以该发布记录为准。
 - [修订版蓝本对齐记录](https://github.com/OUSIF-ose/ousif-docs/blob/main/BLUEPRINT_ALIGNMENT_2026-12-05.md)区分架构基线、当前实现、已确认增强和待验收目标。
+- `ousif-connector-core/phase1` 是早期的 Python 历史模拟器，只作追溯，不代表当前实现。
+- [运行控制台 v0.6.0](https://152.136.39.242/ousif/) 是独立的旧系统，源码不在上述仓库中；[企业交流演示](http://43.136.64.97/) 用于场景说明、企业调研和对接对表。
 
 上述能力不等于厂商实机兼容、正式认证或生产验收。mTLS/PKI、集群高可用、万级压测、8 款内置适配器和真实设备安全验证按各自证据单独发布。
 
@@ -36,20 +36,17 @@ OUSIF 通过版本化消息契约、功能簇和厂商适配器，把 M 类设�
 
 | 分类 | 仓库 |
 |---|---|
-| 核心 | [ousif-connector-core](https://github.com/OUSIF-ose/ousif-connector-core) |
-| 适配器 | [DJI](https://github.com/OUSIF-ose/ousif-adapter-dji) · [UGV](https://github.com/OUSIF-ose/ousif-adapter-ugv) · [Robot](https://github.com/OUSIF-ose/ousif-adapter-robot) · [USV](https://github.com/OUSIF-ose/ousif-adapter-usv) · [UAV](https://github.com/OUSIF-ose/ousif-adapter-uav) |
-| SDK 与工具 | [Python](https://github.com/OUSIF-ose/ousif-sdk-python) · [Go](https://github.com/OUSIF-ose/ousif-sdk-go) · [CLI](https://github.com/OUSIF-ose/ousif-cli) · [Console](https://github.com/OUSIF-ose/ousif-console) |
-| 契约、部署与质量 | [Protocol](https://github.com/OUSIF-ose/ousif-protocol-spec) · [Manifests](https://github.com/OUSIF-ose/ousif-manifests) · [Conformance](https://github.com/OUSIF-ose/ousif-conformance-suite) · [Simulation](https://github.com/OUSIF-ose/ousif-sim-bridge) |
+| 核心 | [ousif-connector-core](https://github.com/OUSIF-ose/ousif-connector-core) · [ousif-risk-reduction](https://github.com/OUSIF-ose/ousif-risk-reduction) |
+| 适配器 | [DJI](https://github.com/OUSIF-ose/ousif-adapter-dji) · [UGV](https://github.com/OUSIF-ose/ousif-adapter-ugv) · [Robot](https://github.com/OUSIF-ose/ousif-adapter-robot) · [USV](https://github.com/OUSIF-ose/ousif-adapter-usv)（规划中） · [UAV](https://github.com/OUSIF-ose/ousif-adapter-uav)（规划中） |
+| SDK 与工具 | [Console](https://github.com/OUSIF-ose/ousif-console) · [Python](https://github.com/OUSIF-ose/ousif-sdk-python)（规划中） · [Go](https://github.com/OUSIF-ose/ousif-sdk-go)（规划中） · [CLI](https://github.com/OUSIF-ose/ousif-cli)（规划中） |
+| 契约、部署与质量 | [Protocol](https://github.com/OUSIF-ose/ousif-protocol-spec) · [Manifests](https://github.com/OUSIF-ose/ousif-manifests) · [Conformance](https://github.com/OUSIF-ose/ousif-conformance-suite) · [Simulation](https://github.com/OUSIF-ose/ousif-sim-bridge)（规划中） |
 | 文档 | [ousif-docs](https://github.com/OUSIF-ose/ousif-docs) |
+
+标注“规划中”的仓库目前没有代码。
 
 ## 快速开始
 
-```bash
-git clone https://github.com/OUSIF-ose/ousif-connector-core.git
-cd ousif-connector-core/phase1
-python conformance.py
-python cli.py run
-```
+当前实现在 [ousif-connector-core](https://github.com/OUSIF-ose/ousif-connector-core)，运行和测试步骤见其 README 的“快速验证”一节。完整运行和测试目前需要把 `ousif-risk-reduction` 与 3 个适配器仓库克隆到相邻目录。
 
 ## 参与共建
 
@@ -71,11 +68,11 @@ python cli.py run
 
 **Architecture and boundaries:** the OUSIF protocol system is the unified rule core; standards families and open-source implementations are its two carriers; the instruction pool, function pool and coordination center form three runtime foundations; and four operational systems cover the instruction pool, collaboration center, risk reduction and the open-source community ecosystem. Capability clusters comprise commands, attributes and events. Capability Level 1–3, data-protection L0–L3 and conformance-certification L1–L4 are declared separately. Versioned contracts and vendor adapters turn repeated customization for M device types across N platforms into reusable M+N integrations. OUSIF does not replace device operating systems, business platforms or statutory regulatory procedures.
 
-**Verifiable foundation:** 17 public repositories (16 topic repositories + 1 organization configuration repository); a zero-dependency Python Phase 1 historical simulator; a running v0.6.0 reference console; and connector draft `0.8.0-draft.0` with CR-015 simulated authorization, offline coordination, northbound capability plans, candidate adapters, an independent risk-reduction library and simulated insurance-document workflows. CR-014 onboarding, OUSIF × USYS Research branding, four metric colors and simulated D1 / X2 / S4 demonstrations are preserved. See the [draft.0 release notes](https://github.com/OUSIF-ose/ousif-docs/blob/main/RELEASE_0.8.0-draft.0.en.md), [CR-015 candidate](https://github.com/OUSIF-ose/ousif-docs/blob/main/AUTHORIZATION_RISK_REDUCTION.en.md) and [revised-blueprint alignment record](https://github.com/OUSIF-ose/ousif-docs/blob/main/BLUEPRINT_ALIGNMENT_2026-12-05.md). The evidence baseline contains 139 cross-repository tests and 85 browser checks per environment; actual remote results and image identity are recorded in the release notes.
+**Verifiable foundation:** 17 public repositories (16 topic repositories + 1 organization configuration repository). Six of them (`ousif-adapter-uav`, `ousif-adapter-usv`, `ousif-sdk-go`, `ousif-sdk-python`, `ousif-sim-bridge`, `ousif-cli`) contain no code yet and are planned. The current connector is `0.9.0-draft.0`, a single-node Node.js engineering draft that connects only to simulated devices. On top of the `0.8.0-draft.0` CR-015 simulated authorization, offline coordination and independent risk-reduction library, it adds insurance-platform workspaces and a lifecycle database. CR-014 onboarding, OUSIF × USYS Research branding, four metric colors and simulated D1 / X2 / S4 demonstrations are preserved. See the [0.9.0-draft.0 release notes](https://github.com/OUSIF-ose/ousif-docs/blob/main/RELEASE_0.9.0-draft.0.en.md), [CR-015 candidate](https://github.com/OUSIF-ose/ousif-docs/blob/main/AUTHORIZATION_RISK_REDUCTION.en.md) and [revised-blueprint alignment record](https://github.com/OUSIF-ose/ousif-docs/blob/main/BLUEPRINT_ALIGNMENT_2026-12-05.md). The [0.8.0-draft.0 evidence baseline](https://github.com/OUSIF-ose/ousif-docs/blob/main/RELEASE_0.8.0-draft.0.en.md) contains 139 cross-repository tests and 85 browser checks per environment; actual remote results and image identity are recorded in the release notes. The Python Phase 1 simulator under `ousif-connector-core/phase1` is kept for history only and is not the current implementation. The v0.6.0 reference console is a separate legacy system whose source code is not in these repositories.
 
-**Quick start:** clone `ousif-connector-core`, then `cd phase1 && python conformance.py && python cli.py run`.
+**Quick start:** follow the "Quick verification" section of the [`ousif-connector-core` README](https://github.com/OUSIF-ose/ousif-connector-core). A full run and test currently needs `ousif-risk-reduction` and the three adapter repositories cloned alongside it.
 
-**Repository map:** core, five adapters (DJI/UGV/Robot/USV/UAV), SDKs and tools (Python/Go/CLI/Console), protocol/manifests/conformance/sim-bridge, and `ousif-docs`.
+**Repository map:** core and risk reduction; adapters DJI, UGV and Robot (USV and UAV planned); Console (Python SDK, Go SDK and CLI planned); protocol, manifests and conformance (sim-bridge planned); and `ousif-docs`. Repositories marked as planned contain no code yet.
 
 **Not claimed:** vendor live-device compatibility, formal certification or production acceptance. mTLS/PKI, HA clustering, 10k load tests, eight built-in adapters and real-device safety validation are reported separately with their own evidence.
 
