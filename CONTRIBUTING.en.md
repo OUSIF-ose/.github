@@ -8,7 +8,7 @@ OUSIF welcomes device vendors, platform providers, scenario owners, research ins
 
 - **Protocol semantics:** open an issue or change request in `ousif-protocol-spec`, describing the scenario, field semantics, compatibility impact and test evidence.
 - **Connector implementation:** submit a reproducible defect or feature proposal in `ousif-connector-core`.
-- **Vendor integration:** provide public documentation, samples and tests in the corresponding `ousif-adapter-*` repository. Never upload confidential material to a public issue.
+- **Vendor integration:** provide public documentation, samples and tests under `adapters/` in `ousif-connector-core`. Never upload confidential material to a public issue.
 - **Conformance testing:** every protocol or adapter change should add positive and negative cases to `ousif-conformance-suite`.
 - **Documentation and events:** submit revisions in `ousif-docs`. Public content must distinguish implemented functionality, simulated demonstrations, plans and vendor validation still to be completed.
 

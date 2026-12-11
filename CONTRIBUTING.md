@@ -6,7 +6,7 @@ OUSIF 欢迎设备厂商、平台方、场景方、科研机构和独立开发�
 
 - 协议语义：在 `ousif-protocol-spec` 提交问题或变更请求，说明场景、字段语义、兼容影响和测试证据。
 - 中台实现：在 `ousif-connector-core` 提交可复现的缺陷或功能建议。
-- 厂商接入：在对应 `ousif-adapter-*` 仓库提供公开资料、样例和测试；保密资料不得上传到公开 Issue。
+- 厂商接入：在 `ousif-connector-core` 的 `adapters/` 目录下提供公开资料、样例和测试；保密资料不得上传到公开 Issue。
 - 一致性测试：任何协议或适配器变更都应在 `ousif-conformance-suite` 增加正向和负向用例。
 - 文档与活动：在 `ousif-docs` 提交修订，公开内容须区分已实现、模拟演示、规划和待厂商验证。
 
