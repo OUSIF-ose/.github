@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 安全漏洞 / Security vulnerability
+    url: https://github.com/OUSIF-ose/.github/blob/main/SECURITY.md
+    about: 按安全政策私下报告，不要公开提交 / Report it privately as the security policy describes; do not open a public issue
+  - name: 使用支持 / Support
+    url: https://github.com/OUSIF-ose/.github/blob/main/SUPPORT.md
+    about: 提问前请先阅读支持说明 / Read the support guide before asking

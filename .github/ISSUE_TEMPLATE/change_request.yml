@@ -1,0 +1,39 @@
+name: 功能或协议变更建议 / Feature or protocol change
+description: 新功能、接口变更或协议语义变更的建议 / Propose a feature, an API change or a change to protocol semantics
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        协议语义的变更须同步变更请求（CR）、Schema、参考实现和一致性测试，见[贡献指南](https://github.com/OUSIF-ose/.github/blob/main/CONTRIBUTING.md)。
+        A change to protocol semantics must update the change request (CR), the schemas, the reference implementation and the conformance tests together; see the [contributing guide](https://github.com/OUSIF-ose/.github/blob/main/CONTRIBUTING.en.md).
+  - type: dropdown
+    id: area
+    attributes:
+      label: 涉及范围 / Area
+      multiple: true
+      options:
+        - 规范 ousif-protocol-spec / Specification
+        - 参考实现 ousif-connector-core / Reference implementation
+        - 一致性测试 ousif-conformance-suite / Conformance tests
+        - 文档 ousif-docs / Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 场景与问题 / Scenario and problem
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议的修改 / Proposed change
+      description: 字段级修改、兼容影响和迁移方案 / Field-level changes, compatibility impact and migration
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 测试与证据 / Tests and evidence
+      description: 正向和负向用例、模拟或实机记录，并标明证据等级 / Positive and negative cases, simulated or device records, with their evidence level
