@@ -1,0 +1,37 @@
+name: 缺陷报告 / Bug report
+description: 实现、规范或测试与预期不符 / Behavior that differs from the specification or from what you expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        安全漏洞不要在这里公开，请按[安全政策](https://github.com/OUSIF-ose/.github/blob/main/SECURITY.md)私下报告。不要在 Issue 中粘贴密码、令牌、私钥、个人信息或未授权的厂商资料。
+        Do not report security vulnerabilities here; follow the [security policy](https://github.com/OUSIF-ose/.github/blob/main/SECURITY.en.md). Never paste passwords, tokens, private keys, personal data or unauthorized vendor material into an issue.
+  - type: input
+    id: version
+    attributes:
+      label: 版本 / Version
+      description: 仓库和版本或提交，例如 ousif-connector-core v0.9.1 / Repository and version or commit, for example ousif-connector-core v0.9.1
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+      description: 请求、报文或命令；只使用模拟设备和合成数据 / Requests, messages or commands; simulated devices and synthetic data only
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期行为 / Expected behavior
+      description: 尽量引用规范中的操作或章节 / Cite the operation or section of the specification where you can
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际行为 / Actual behavior
+      description: 状态码、错误码和去掉敏感信息的日志片段 / Status code, error code and log excerpts without sensitive data
+    validations:
+      required: true
