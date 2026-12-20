@@ -1,6 +1,6 @@
 # OUSIF 双 Owner 更新审核与防覆盖规程
 
-> 版本：V1.0｜生效日期：2026-12-09｜适用组织：GitHub `OUSIF-ose`｜国内镜像：Gitee `ousif`
+> 版本：V1.1｜生效日期：2026-12-21（V1.0 生效于 2026-12-09）｜适用组织：GitHub `OUSIF-ose`｜国内镜像：Gitee `ousif`
 >
 > 目的：所有人工或自动更新都先审查其他 Owner、贡献者及自动任务产生的最新内容，再基于经审核的当前主线提交 PR；禁止用旧副本、强制推送或绕过审核覆盖他人工作。
 
@@ -22,9 +22,19 @@
 | `require_last_push_approval=false` | 允许最后提交者自审；仍须保留完整审核记录和检查证据 |
 | `dismiss_stale_reviews_on_push=true` | 新提交或主线变化影响差异后，已有批准失效；自审也须重新检查 |
 | `required_review_thread_resolution=true` | 所有代码审查会话须解决 |
+| `allowed_merge_methods=["merge"]` | 只允许合并提交（Create a merge commit），保留完整提交历史 |
+| `required_status_checks` | 合并前必须通过本仓库的必需检查；`strict_required_status_checks_policy=true` 要求分支已包含最新默认分支 |
 | `non_fast_forward` | 禁止强制推送和非快进覆盖 |
 | `deletion` | 禁止删除默认分支 |
 | `bypass_actors=[]` | 不设置常用绕过通道；紧急事项也须留下独立审计记录 |
+
+5 个活跃仓库的必需检查如下；其余 12 个仓库已归档为只读，不配置必需检查。新增、改名或删除 CI 任务时，须同步更新规则集的必需检查，否则 PR 会一直等待不存在的检查。
+
+| 仓库 | 必需检查 |
+| --- | --- |
+| `ousif-connector-core` | `Workspaces and adapters`、`Console lint and build`、`Image build and health check` |
+| `ousif-conformance-suite` | `Suite self-tests and bilingual check`、`Run against the reference implementation` |
+| `ousif-protocol-spec`、`ousif-docs`、`.github` | `check` |
 
 本任务采用 `OWNER_SELF_REVIEW`：Owner 可自审并合并自己的 PR。GitHub 不允许 PR 作者点击批准自己的 PR，因此不设置一项无法由作者完成的强制批准。另一位 Owner 的复核是可选增强；如审核记录选择 `INDEPENDENT_REVIEW`，则必须等待另一位 Owner 实际批准。不得通过机器人账号制造虚假的独立审核。
 
