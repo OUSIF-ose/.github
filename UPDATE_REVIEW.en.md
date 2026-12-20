@@ -1,6 +1,6 @@
 # OUSIF Dual-Owner Update Review and Overwrite Prevention
 
-> Version: V1.0 · Effective: 2026-12-09 · Organization: GitHub `OUSIF-ose` · China mirror: Gitee `ousif`
+> Version: V1.1 · Effective: 2026-12-21 (V1.0 took effect on 2026-12-09) · Organization: GitHub `OUSIF-ose` · China mirror: Gitee `ousif`
 >
 > This is the full English translation of [`UPDATE_REVIEW.md`](UPDATE_REVIEW.md). The Chinese document is the working source of truth; both language versions must be updated in the same change.
 >
@@ -24,9 +24,19 @@ Each repository uses the `OUSIF reviewed mainline` repository ruleset on its def
 | `require_last_push_approval=false` | The last pusher may self-review; complete review records and check evidence remain mandatory |
 | `dismiss_stale_reviews_on_push=true` | Changes affecting the reviewed diff invalidate existing approvals; self-review must also be repeated |
 | `required_review_thread_resolution=true` | All review conversations must be resolved |
+| `allowed_merge_methods=["merge"]` | Only merge commits (Create a merge commit) are allowed, keeping the complete commit history |
+| `required_status_checks` | The repository's required checks must pass before merging; `strict_required_status_checks_policy=true` requires the branch to contain the latest default branch |
 | `non_fast_forward` | Force-pushes and non-fast-forward overwrites are prohibited |
 | `deletion` | The default branch cannot be deleted |
 | `bypass_actors=[]` | No routine bypass; emergencies still require a separate audit trail |
+
+The 5 active repositories require the checks below; the other 12 repositories are archived and read-only, so they have no required checks. When a CI job is added, renamed or removed, update the ruleset's required checks at the same time; otherwise pull requests keep waiting for a check that never runs.
+
+| Repository | Required checks |
+| --- | --- |
+| `ousif-connector-core` | `Workspaces and adapters`, `Console lint and build`, `Image build and health check` |
+| `ousif-conformance-suite` | `Suite self-tests and bilingual check`, `Run against the reference implementation` |
+| `ousif-protocol-spec`, `ousif-docs`, `.github` | `check` |
 
 The task uses `OWNER_SELF_REVIEW`: an Owner may self-review and merge their own PR. Because GitHub does not let a PR author approve their own PR, no impossible mandatory author approval is configured. Review by the other Owner is an optional safeguard. If the record selects `INDEPENDENT_REVIEW`, actual approval from the other Owner is required. A bot account must never be used to simulate independent review.
 
