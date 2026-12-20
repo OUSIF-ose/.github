@@ -8,7 +8,7 @@ OUSIF repositories and online environments are currently primarily at the refere
 
 ## Report a vulnerability
 
-Use the organization's published private security channel. Do not disclose exploitable details in a public issue. A report should include the affected repositories and versions, reproduction conditions, scope of impact, a suggested fix and the reporter's contact details. Never control another party's devices, access another party's data or interrupt an online service to validate a vulnerability.
+Report through the organization's private security channel, GitHub private vulnerability reporting: open the affected repository's Security tab and select Report a vulnerability (for example, the [ousif-connector-core reporting form](https://github.com/OUSIF-ose/ousif-connector-core/security/advisories/new)). If you are unsure which repository is affected, report it to `ousif-connector-core`. Only the reporter and that repository's maintainers can see the report. Do not disclose exploitable details in a public issue. A report should include the affected repositories and versions, reproduction conditions, scope of impact, a suggested fix and the reporter's contact details. Never control another party's devices, access another party's data or interrupt an online service to validate a vulnerability.
 
 After receiving a report, maintainers should acknowledge receipt, assess impact, schedule remediation and publish a security advisory at an appropriate time. The target is an initial acknowledgement within 72 hours. This is a service objective, not a guarantee that remediation will be completed within that period.
 
