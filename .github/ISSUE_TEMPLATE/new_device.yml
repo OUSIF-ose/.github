@@ -1,0 +1,57 @@
+name: 接入新设备 / Connect a new device
+description: 任何厂商都适用，一个型号开一个，从要资料一直跟到真机只读测试 / For any vendor, one per model, from the vendor's documents to the read-only test
+title: "接入设备："
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        做法见[接入新厂商、新型号](https://github.com/OUSIF-ose/ousif-docs/blob/main/devices/new-device.md)。这个页面是公开的：不要写密码、密钥、完整序列号、测试地点，也不要写厂商要求保密的内容。
+        See [Connect a new vendor or model](https://github.com/OUSIF-ose/ousif-docs/blob/main/devices/new-device.en.md). This page is public: no passwords, keys, full serial numbers or test locations, and nothing that the vendor keeps confidential.
+  - type: input
+    id: model
+    attributes:
+      label: 厂商和准确型号 / Vendor and exact model
+      description: 按铭牌写，不能只写系列名 / As on the nameplate, not only the series
+    validations:
+      required: true
+  - type: dropdown
+    id: interface
+    attributes:
+      label: 厂商提供哪些接口 / Interfaces of the vendor
+      multiple: true
+      options:
+        - 本地 SDK / Local SDK
+        - ROS 2
+        - MQTT
+        - HTTP 或 WebSocket / HTTP or WebSocket
+        - VDA 5050
+        - 厂商云 / Vendor cloud
+        - 其他 / Other
+        - 还不知道 / Not known yet
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: 公开资料 / Public documents
+      description: 网址、版本、核对日期 / Address, version, date of the check
+  - type: textarea
+    id: behaviour
+    attributes:
+      label: 连接后设备会做什么，现场怎么停 / What the device does when a program connects, and how people on site stop it
+      description: 不知道就写“未确认” / Write "not confirmed" if it is not known
+    validations:
+      required: true
+  - type: checkboxes
+    id: progress
+    attributes:
+      label: 进度 / Progress
+      description: 做完一项再勾一项 / Tick each item when it is done
+      options:
+        - label: 收到填好的厂商信息表 / The vendor has completed the vendor form
+        - label: 接口绑定已对照厂商资料写好 / The interface binding is written from the vendor's documents
+        - label: 读取程序用模拟 SDK 测试通过 / The reader passes its tests with a simulated SDK
+        - label: 型号手册已写好，中英文各一份 / The model manual is written in Chinese and English
+        - label: 阶段 0：设备 Profile 校验通过，手册里要确认的项目都有答案 / Stage 0, the Device Profile passes and every open point of the manual is answered
+        - label: 阶段 1：真机只读连通，测试记录已保存 / Stage 1, the physical device is connected read-only and the test record is kept

@@ -32,11 +32,22 @@ OUSIF 通过版本化消息契约、功能簇和厂商适配器，把 M 类设�
 
 上述能力不等于厂商实机兼容、正式认证或生产验收。mTLS/PKI、集群高可用、万级压测、8 款内置适配器和真实设备安全验证按各自证据单独发布。
 
+## 接入设备
+
+任何厂商的设备都用同一套步骤、同一种设备 Profile 和同一套状态名称接入，不用修改连接器的代码。
+
+| 你要做的事 | 从这里开始 |
+|---|---|
+| 在实验室接一台真机 | [设备接入手册](https://github.com/OUSIF-ose/ousif-docs/blob/main/devices/README.md) |
+| 给新厂商、新型号做适配 | [接入新厂商、新型号](https://github.com/OUSIF-ose/ousif-docs/blob/main/devices/new-device.md)、[厂商信息表](https://github.com/OUSIF-ose/ousif-docs/blob/main/devices/vendor-form.md)、[通用状态字段](https://github.com/OUSIF-ose/ousif-docs/blob/main/devices/state-fields.md) |
+
+目前是只读接入：连接器接收设备状态，不向真机发送任何指令。代码在 `main` 分支，随 0.10.0 发布。已经写好读取程序的是智元 D1 Ultra 和灵犀 X2，用模拟的 SDK 测试通过，**还没有在真机上运行过**。
+
 ## 仓库地图
 
 | 分类 | 仓库 |
 |---|---|
-| 实现 | [ousif-connector-core](https://github.com/OUSIF-ose/ousif-connector-core)：连接器核心、风险减量库、DJI／配送流程／智元演示适配器、控制台和部署配置 |
+| 实现 | [ousif-connector-core](https://github.com/OUSIF-ose/ousif-connector-core)：连接器核心、真机只读接入的公共部分、风险减量库、DJI／配送流程／智元演示适配器、控制台和部署配置 |
 | 契约与质量 | [Protocol](https://github.com/OUSIF-ose/ousif-protocol-spec) · [Conformance](https://github.com/OUSIF-ose/ousif-conformance-suite) |
 | 文档与社区 | [ousif-docs](https://github.com/OUSIF-ose/ousif-docs) · [.github](https://github.com/OUSIF-ose/.github) |
 | 已归档：并入实现仓库 | [ousif-risk-reduction](https://github.com/OUSIF-ose/ousif-risk-reduction) · [ousif-console](https://github.com/OUSIF-ose/ousif-console) · [ousif-manifests](https://github.com/OUSIF-ose/ousif-manifests) · [ousif-adapter-dji](https://github.com/OUSIF-ose/ousif-adapter-dji) · [ousif-adapter-ugv](https://github.com/OUSIF-ose/ousif-adapter-ugv) · [ousif-adapter-robot](https://github.com/OUSIF-ose/ousif-adapter-robot) |
@@ -69,6 +80,8 @@ OUSIF 通过版本化消息契约、功能簇和厂商适配器，把 M 类设�
 **Architecture and boundaries:** the OUSIF protocol system is the unified rule core; standards families and open-source implementations are its two carriers; the instruction pool, function pool and coordination center form three runtime foundations; and four operational systems cover the instruction pool, collaboration center, risk reduction and the open-source community ecosystem. Capability clusters comprise commands, attributes and events. Capability Level 1–3, data-protection L0–L3 and conformance-certification L1–L4 are declared separately. Versioned contracts and vendor adapters turn repeated customization for M device types across N platforms into reusable M+N integrations. OUSIF does not replace device operating systems, business platforms or statutory regulatory procedures.
 
 **Verifiable foundation:** of the 17 public repositories, 5 are active: the implementation repository `ousif-connector-core` (connector core, risk-reduction library, three demo adapters, console and deployment files), plus `ousif-protocol-spec`, `ousif-conformance-suite`, `ousif-docs` and the organization configuration repository `.github`. The other 12 are archived: six were merged into `ousif-connector-core` with their commit history, and six are planned repositories with no code yet. The current version is `0.9.1` (released 2026-12-12): the specification, reference implementation and conformance suite are released together under one version number — [specification v0.9.1](https://github.com/OUSIF-ose/ousif-protocol-spec/releases/tag/v0.9.1), [reference implementation v0.9.1](https://github.com/OUSIF-ose/ousif-connector-core/releases/tag/v0.9.1) and [conformance suite v0.9.1](https://github.com/OUSIF-ose/ousif-conformance-suite/releases/tag/v0.9.1). The reference implementation is a single-node Node.js implementation that connects only to simulated devices; before release, the conformance suite tested its image as a black box: of 29 cases, 27 pass, 0 fail and 2 are not applicable, with no specification gaps, and the report is attached to the release. Its features are those of `0.9.0-draft.0`: on top of the `0.8.0-draft.0` CR-015 simulated authorization, offline coordination and independent risk-reduction library, it adds insurance-platform workspaces and a lifecycle database. CR-014 onboarding, OUSIF × USYS Research branding, four metric colors and simulated D1 / X2 / S4 demonstrations are preserved. See the [0.9.0-draft.0 release notes](https://github.com/OUSIF-ose/ousif-docs/blob/main/RELEASE_0.9.0-draft.0.en.md), [CR-015 candidate](https://github.com/OUSIF-ose/ousif-docs/blob/main/AUTHORIZATION_RISK_REDUCTION.en.md) and [revised-blueprint alignment record](https://github.com/OUSIF-ose/ousif-docs/blob/main/BLUEPRINT_ALIGNMENT_2026-12-05.md). The [0.8.0-draft.0 evidence baseline](https://github.com/OUSIF-ose/ousif-docs/blob/main/RELEASE_0.8.0-draft.0.en.md) contains 139 cross-repository tests and 85 browser checks per environment; actual remote results and image identity are recorded in the release notes. The Python Phase 1 simulator under `ousif-connector-core/legacy/phase1` is kept for history only and is not the current implementation. The v0.6.0 reference console is a separate legacy system whose source code is not in these repositories.
+
+**Connect a device:** devices of any vendor are connected with the same steps, the same Device Profile and the same state names, without changing the connector. Start with the [device manuals](https://github.com/OUSIF-ose/ousif-docs/blob/main/devices/README.en.md) to connect a physical device in a lab, or with [Connect a new vendor or model](https://github.com/OUSIF-ose/ousif-docs/blob/main/devices/new-device.en.md), the [vendor form](https://github.com/OUSIF-ose/ousif-docs/blob/main/devices/vendor-form.en.md) and the [common state fields](https://github.com/OUSIF-ose/ousif-docs/blob/main/devices/state-fields.en.md) to adapt a new one. Access is read-only today: the connector receives the state and sends no command to a physical device. The code is on `main` and will be released with 0.10.0. Readers exist for the AgiBot D1 Ultra and Lingxi X2; they were tested with a simulated SDK and **have not run on a physical robot yet**.
 
 **Quick start:** clone [`ousif-connector-core`](https://github.com/OUSIF-ose/ousif-connector-core) alone and follow the "Quick start" section of its README to run and test everything.
 
