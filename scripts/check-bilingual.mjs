@@ -21,9 +21,9 @@ const pairs = [
   },
   {
     zh: 'GOVERNANCE.md', en: 'GOVERNANCE.en.md',
-    shared: ['SIG', 'GitHub', 'Gitee', 'UPDATE_REVIEW', 'require_last_push_approval'],
-    zhTerms: ['决策主体', '变更分级', '公开与留痕', '双 Owner 更新门禁', '商业与社区分离', '正式公示的章程', '强制覆盖', 'Full English version'],
-    enTerms: ['Decision bodies', 'Change levels', 'Transparency and records', 'Dual-Owner update gate', 'Separation of commercial activities and the community', 'formally published charter', 'forcibly overwritten', 'topics', 'profiles', 'release', 'full English translation'],
+    shared: ['SIG', 'GitHub', 'Gitee', 'UPDATE_REVIEW', 'require_last_push_approval', 'good first issue', 'devices/listing'],
+    zhTerms: ['现在怎么运作', '成立的条件', '这一节是规划，不是现状', '登记不是认证', '决策主体', '变更分级', '公开与留痕', '双 Owner 更新门禁', '商业与社区分离', '正式公示的章程', '强制覆盖', 'Full English version'],
+    enTerms: ['How the project works today', 'Condition to start', 'This section is a plan, not the present state', 'a listing is no certification', 'Decision bodies', 'Change levels', 'Transparency and records', 'Dual-Owner update gate', 'Separation of commercial activities and the community', 'formally published charter', 'forcibly overwritten', 'topics', 'profiles', 'release', 'full English translation'],
   },
   {
     zh: 'UPDATE_REVIEW.md', en: 'UPDATE_REVIEW.en.md',

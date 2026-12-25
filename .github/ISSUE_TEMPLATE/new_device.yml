@@ -23,9 +23,10 @@ body:
       options:
         - 本地 SDK / Local SDK
         - ROS 2
+        - MAVLink
+        - VDA 5050
         - MQTT
         - HTTP 或 WebSocket / HTTP or WebSocket
-        - VDA 5050
         - 厂商云 / Vendor cloud
         - 其他 / Other
         - 还不知道 / Not known yet
@@ -50,8 +51,10 @@ body:
       description: 做完一项再勾一项 / Tick each item when it is done
       options:
         - label: 收到填好的厂商信息表 / The vendor has completed the vendor form
-        - label: 接口绑定已对照厂商资料写好 / The interface binding is written from the vendor's documents
-        - label: 读取程序用模拟 SDK 测试通过 / The reader passes its tests with a simulated SDK
+        - label: 已用 ousif-edge new 生成文件，接口绑定和配置对照厂商资料填好 / The files were created with ousif-edge new, and the binding and the configuration are filled in from the vendor's documents
+        - label: ousif-edge check 通过，读取程序用模拟的 SDK 或模拟的设备测试通过 / ousif-edge check passes, and the reader passes its tests with a stand-in for the SDK or for the device
         - label: 型号手册已写好，中英文各一份 / The model manual is written in Chinese and English
-        - label: 阶段 0：设备 Profile 校验通过，手册里要确认的项目都有答案 / Stage 0, the Device Profile passes and every open point of the manual is answered
-        - label: 阶段 1：真机只读连通，测试记录已保存 / Stage 1, the physical device is connected read-only and the test record is kept
+        - label: 型号已登记进设备目录，等级 SIMULATED / The model is listed in the device catalog at the level SIMULATED
+        - label: 阶段 0：ousif-edge verify --stage 0 通过，手册里要确认的项目都有答案 / Stage 0, ousif-edge verify --stage 0 passes and every open point of the manual is answered
+        - label: 阶段 1：ousif-edge verify 的结果是 PASS，报告已填写人工确认、签字并保存 / Stage 1, the result of ousif-edge verify is PASS, and the report is completed, signed and kept
+        - label: 设备目录已更新为 DEVICE_VERIFIED，写明阶段和固件版本 / The device catalog is updated to DEVICE_VERIFIED with the stage and the firmware version

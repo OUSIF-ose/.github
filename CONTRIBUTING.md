@@ -6,7 +6,8 @@ OUSIF 欢迎设备厂商、平台方、场景方、科研机构和独立开发�
 
 - 协议语义：在 `ousif-protocol-spec` 提交问题或变更请求，说明场景、字段语义、兼容影响和测试证据。
 - 中台实现：在 `ousif-connector-core` 提交可复现的缺陷或功能建议。
-- 厂商接入：在 `ousif-connector-core` 的 `adapters/` 目录下提供公开资料、样例和测试；保密资料不得上传到公开 Issue。
+- 厂商接入：按[接入新厂商、新型号](https://github.com/OUSIF-ose/ousif-docs/blob/main/devices/new-device.md)做适配，设备说 MAVLink、VDA 5050 或 ROS 2 标准消息的见[按协议接入](https://github.com/OUSIF-ose/ousif-docs/blob/main/devices/protocols.md)。适配文件可以放在 `ousif-connector-core` 的 `adapters/` 目录，也可以留在厂商自己的仓库；做完以后按[设备目录的登记规则](https://github.com/OUSIF-ose/ousif-docs/blob/main/devices/listing.md)登记型号。保密资料不得上传到公开 Issue。
+- 第一次参与：从标着 `good first issue` 的任务开始，每个任务都写明要改哪里、怎样算完成。
 - 一致性测试：任何协议或适配器变更都应在 `ousif-conformance-suite` 增加正向和负向用例。
 - 文档与活动：在 `ousif-docs` 提交修订，公开内容须区分已实现、模拟演示、规划和待厂商验证。
 
