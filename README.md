@@ -1,5 +1,8 @@
 # OUSIF 社区配置
 
+[![Checks](https://github.com/OUSIF-ose/.github/actions/workflows/check-bilingual.yml/badge.svg?branch=main)](https://github.com/OUSIF-ose/.github/actions/workflows/check-bilingual.yml)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+
 本仓库保存 OUSIF 组织的公开主页与社区健康文件。GitHub 国际主站为 `OUSIF-ose`，Gitee 国内镜像为 `ousif`。
 
 ## 文件
